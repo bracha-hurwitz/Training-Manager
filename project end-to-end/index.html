@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/style.css">
+    <title>Training Manager</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050505'/%3E%3Cdefs%3E%3Cfilter id='g'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3C/filter%3E%3C/defs%3E%3Crect x='10' y='14' width='12' height='4' rx='2' fill='%239cff2e' filter='url(%23g)'/%3E%3Cg fill='%239cff2e'%3E%3Crect x='4' y='13' width='3' height='6' rx='1'/%3E%3Crect x='25' y='13' width='3' height='6' rx='1'/%3E%3Crect x='7' y='11' width='3' height='10' rx='1'/%3E%3Crect x='22' y='11' width='3' height='10' rx='1'/%3E%3Crect x='10' y='14' width='12' height='4' rx='2'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+
+<body>
+    <div id="loader" class="loader hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <div id="app"></div>
+
+    <template id="logInTemplate">
+        <link rel="stylesheet" href="./css/style.css">
+        <div class="auth-wrapper">
+            <p class="auth-logo">Training Manager</p>
+            <header id="header">
+                <h1>Welcome Back</h1>
+                <p>Log in to track your progress</p>
+            </header>
+            <form id="logInForm">
+                <label for="emailLog">Email</label>
+                <input id="emailLog" type="email" name="email" placeholder="you@email.com" required>
+
+                <label for="passwordLog">Password</label>
+                <input id="passwordLog" type="password" name="password" placeholder="••••••••" required>
+                <p id="errorLog"></p>
+                <button id="submitLog" type="submit">Log In</button>
+                <p>No account yet? <a id="goToSignUp" href="#">Sign Up</a></p>
+            </form>
+        </div>
+    </template>
+
+    <template id="signUpTemplate">
+        <link rel="stylesheet" href="./css/style.css">
+        <div class="auth-wrapper">
+            <p class="auth-logo">Training Manager</p>
+            <header id="header">
+                <h1>Create Account</h1>
+                <p>Start tracking your workouts today</p>
+            </header>
+            <form id="signUpForm">
+                <label for="name">Name</label>
+                <input id="name" type="text" name="name" placeholder="Your name" required>
+
+                <label for="email">Email</label>
+                <input id="email" type="email" name="email" placeholder="you@email.com" required>
+
+                <label for="password">Password</label>
+                <input id="password" type="password" name="password" placeholder="••••••••" required>
+
+                <label for="confirmPassword">Confirm Password</label>
+                <input id="confirmPassword" type="password" name="confirmPassword" placeholder="••••••••" required>
+                <p id="error"></p>
+                <button id="signUpBtn" type="submit">Create Account</button>
+                <p>Already have an account? <a id="goToLogIn" href="#">Log In</a></p>
+            </form>
+        </div>
+    </template>
+
+    <template id="mainTemplate">
+        <link rel="stylesheet" href="./css/style.css">
+
+        <nav class="navBar">
+            <div class="search-container-header">
+                <input type="search" id="searchHeader" name="search" placeholder="Search training...">
+            </div>
+            <div class="userMenu">
+                <button id="userAvatar"></button>
+
+                <div id="dropdownMenu" class="hidden">
+                    <button id="logout">
+                        <span>↪</span>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <section class="heroBanner">
+            <div class="heroOverlay">
+                <h2>Train <span class="accent-word">Hard</span></h2>
+                <p>Track every rep. Own every session.</p>
+            </div>
+        </section>
+
+
+
+        <main class="rightContent">
+            <div class="trainingGrid" id="trainingContainer" role="grid"></div>
+            <div class="empty-state" id="emptyState" role="status" aria-live="polite">
+                <div class="empty-state-icon">🏋️</div>
+                <h3>Start Your Journey</h3>
+                <p>You haven't added any training sessions yet. Hit the button below to get started.</p>
+            </div>
+        </main>
+
+        <div class="addTraining">
+            <button type="button" id="add" class="addTrainingBtn">
+                <span class="plusIcon">+</span>
+                <span>Add Training</span>
+            </button>
+        </div>
+    </template>
+
+    <template id="trainingFormTemplate">
+        <link rel="stylesheet" href="./css/style.css">
+        <form id="trainingForm">
+            <div class="form-group">
+                <label for="category">Training Type</label>
+                <select id="category" name="category" required>
+                    <option value="running">🏃 Running</option>
+                    <option value="walking">🚶 Walking</option>
+                    <option value="cycling">🚴 Cycling</option>
+                    <option value="pilates">🧘 Pilates</option>
+                    <option value="basketball">🏀 Basketball</option>
+                    <option value="horseRiding">🐴 Horse Riding</option>
+                    <option value="gym">🏋️ Gym</option>
+                    <option value="swimming">🏊 Swimming</option>
+                    <option value="yoga">🧘 Yoga</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="prepTime">Duration (minutes)</label>
+                <input type="number" id="prepTime" name="prepTime" min="1">
+            </div>
+
+            <div class="frequency">
+                <label>Frequency</label>
+                <div class="frequency-options">
+                    <label><input type="radio" name="frequency" value="daily"><span>Daily</span></label>
+                    <label><input type="radio" name="frequency" value="weekly"><span>Weekly</span></label>
+                    <label><input type="radio" name="frequency" value="monthly"><span>Monthly</span></label>
+                </div>
+            </div>
+
+            <div class="intensity">
+                <label>Intensity</label>
+                <div class="intensity-options">
+                    <label><input type="radio" name="intensity" value="low"><span>Low</span></label>
+                    <label><input type="radio" name="intensity" value="medium"><span>Medium</span></label>
+                    <label><input type="radio" name="intensity" value="high"><span>High</span></label>
+                </div>
+            </div>
+
+            <div id="errorMessage"></div>
+            <button type="submit" id="submitBtn"></button>
+        </form>
+    </template>
+
+    <template id="trainingCardTemplate">
+        <link rel="stylesheet" href="./css/style.css">
+        <div class="trainingCard">
+            <img class="dumbbellImg" src="/media/images/backgroundImage.png" alt="Dumbbell">
+            <div class="trainingHeader">
+                <div class="trainingActions">
+                    <button class="editBtn" title="Edit">✏️</button>
+                    <button class="deleteBtn" title="Delete">🗑️</button>
+                </div>
+            </div>
+            <div class="trainingInfo">
+                <p>
+                    <strong>Type</strong>
+                    <span class="trainingType"></span>
+                </p>
+                <p>
+                    <strong>Duration (minutes)</strong>
+                    <span class="trainingTime"></span>
+                </p>
+                <p>
+                    <strong>Frequency</strong>
+                    <span class="trainingFrequency"></span>
+                </p>
+                <p>
+                    <strong>Intensity</strong>
+                    <span class="trainingIntensity"></span>
+                </p>
+            </div>
+        </div>
+    </template>
+    <script type="module" src="./js/Navigation.js"></script>
+</body>
+
+</html>
